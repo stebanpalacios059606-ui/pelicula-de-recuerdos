@@ -1,0 +1,1 @@
+Sube aquí tus fotos con estos nombres: foto1.jpg, foto2.jpg, foto3.jpg, foto4.jpg y foto5.jpg. Puedes agregar más; después ajustaremos la lista para incluirlas. Usa fotos que estés cómodo compartiendo en un repositorio público.
