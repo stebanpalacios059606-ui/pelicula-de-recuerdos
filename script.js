@@ -28,12 +28,15 @@ const PHOTO_TIME=8000;
 let current=0;
 let timer=null;
 let changing=false;
+let nextImage=null;
 
-memories.forEach(item=>{
+function preloadNext(index){
+ if(index>=memories.length)return;
  const img=new Image();
- img.src=item.src;
-});
-
+ img.decoding="async";
+ img.src=memories[index].src;
+ nextImage=img;
+}
 function updateDetails(index){
  caption.textContent=memories[index].text;
  counter.textContent=String(index+1).padStart(2,"0")+" / "+String(memories.length).padStart(2,"0");
@@ -41,14 +44,16 @@ function updateDetails(index){
 }
 function makeMosaic(){
  const old=frame.querySelector(".mosaic-layer");
- if(old) old.remove();
+ if(old)old.remove();
  const width=frame.clientWidth;
  const height=frame.clientHeight;
  if(!width||!height)return;
  const layer=document.createElement("div");
  layer.className="mosaic-layer";
- const cols=24,rows=18;
+ // Menos piezas y sin filtros pesados: mantiene el efecto en celulares modestos.
+ const cols=14,rows=10;
  const tileW=width/cols,tileH=height/rows;
+ const fragment=document.createDocumentFragment();
  for(let y=0;y<rows;y++){
   for(let x=0;x<cols;x++){
    const tile=document.createElement("span");
@@ -60,22 +65,24 @@ function makeMosaic(){
    tile.style.backgroundImage='url("'+photo.currentSrc+'")';
    tile.style.backgroundSize=width+"px "+height+"px";
    tile.style.backgroundPosition=(-x*tileW)+"px "+(-y*tileH)+"px";
-   tile.style.animationDelay=(Math.random()*.35)+"s";
-   layer.appendChild(tile);
+   tile.style.animationDelay=(((x*7+y*11)%20)/100)+"s";
+   fragment.appendChild(tile);
   }
  }
+ layer.appendChild(fragment);
  frame.appendChild(layer);
- setTimeout(()=>layer.remove(),2100);
+ window.setTimeout(()=>layer.remove(),1550);
 }
 function showMemory(index){
  if(changing)return;
  changing=true;
  makeMosaic();
- setTimeout(()=>{
+ window.setTimeout(()=>{
   photo.src=memories[index].src;
   updateDetails(index);
+  preloadNext(index+1);
   changing=false;
- },180);
+ },120);
 }
 function nextMemory(){
  if(current<memories.length-1){
@@ -91,11 +98,13 @@ function nextMemory(){
 function begin(){
  clearInterval(timer);
  current=0;
+ changing=false;
  intro.classList.add("hidden");
  ending.classList.add("hidden");
  movie.classList.remove("hidden");
  photo.src=memories[0].src;
  updateDetails(0);
+ preloadNext(1);
  music.volume=.7;
  music.currentTime=0;
  const playPromise=music.play();
@@ -123,7 +132,7 @@ function makeHeart(){
  heart.style.animationDuration=(7+Math.random()*8)+"s";
  heart.style.setProperty("--drift",(Math.random()*100-50)+"px");
  heartLayer.appendChild(heart);
- setTimeout(()=>heart.remove(),16000);
+ window.setTimeout(()=>heart.remove(),16000);
 }
-setInterval(makeHeart,520);
-for(let i=0;i<9;i++)setTimeout(makeHeart,i*260);
+window.setInterval(makeHeart,850);
+for(let i=0;i<6;i++)window.setTimeout(makeHeart,i*300);
