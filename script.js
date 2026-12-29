@@ -24,7 +24,12 @@ const memories=[
  {src:"fotos/foto11.jpg",text:"Los momentos especiales viven para siempre."},
  {src:"fotos/foto12.png",text:"Y este recuerdo también es parte de nuestra historia."}
 ];
-const PHOTO_TIME=7000;
+const PHOTO_TIME=8000;
+memories.forEach((item)=>{
+ const preload=new Image();
+ preload.src=item.src;
+ preload.onerror=()=>console.error("No se pudo cargar la foto:",item.src);
+});
 let current=0;
 let timer=null;
 
@@ -81,7 +86,13 @@ function begin(){
  counter.textContent="01 / "+String(memories.length).padStart(2,"0");
  progress.style.width=(100/memories.length)+"%";
  music.volume=.65;
- music.play().catch(()=>{});
+ music.load();
+ music.play().then(()=>{
+  console.info("Música iniciada");
+ }).catch((error)=>{
+  console.error("No se pudo reproducir la música:",error);
+  caption.textContent="No se pudo iniciar la música. Comprueba el volumen y vuelve a tocar Comenzar.";
+ });
  timer=setInterval(nextMemory,PHOTO_TIME);
 }
 startButton.addEventListener("click",begin);
