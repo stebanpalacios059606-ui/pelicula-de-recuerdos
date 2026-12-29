@@ -19,7 +19,7 @@ const memories=[
   {src:"fotos/foto5.jpg",text:"Gracias por cada instante."},
   {src:"fotos/foto6.jpg",text:"Hay recuerdos que siempre brillan."},
   {src:"fotos/foto7.jpg",text:"Cada imagen guarda una historia."},
-  {src:"fotos/foto8.jpg",text:"Y esta historia merece continuar."}
+  {src:"fotos/foto8.png",text:"Y esta historia merece continuar."}
 ];
 const PHOTO_TIME=5500;
 let current=0;
