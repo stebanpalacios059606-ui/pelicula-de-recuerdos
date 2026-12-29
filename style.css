@@ -1,0 +1,40 @@
+:root{color-scheme:dark;--purple:#c18aff;--pink:#ff557e;--muted:#9a8da7}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#000;color:#fff;font-family:Georgia,"Times New Roman",serif}
+body{min-height:100svh;overflow:hidden}
+.ambient-glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,rgba(81,25,105,.16),transparent 58%);z-index:0}
+main{position:relative;z-index:1;min-height:100svh}
+.screen{min-height:100svh;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 20px;text-align:center}
+.hidden{display:none!important}
+.eyebrow{font:600 .64rem/1.5 Arial,sans-serif;letter-spacing:.32em;color:#c18aff;margin:0 0 25px}
+.heart-mark{font-size:58px;line-height:1;color:#ff557e;text-shadow:0 0 20px #ff245d,0 0 55px #a00042;animation:heartbeat 1.8s ease-in-out infinite}
+h1{font-size:clamp(2.35rem,8vw,5.4rem);line-height:1.13;font-weight:400;letter-spacing:-.04em;margin:25px 0 15px}
+h1 span,h2 span{color:var(--purple);text-shadow:0 0 25px #71318b}
+.intro-copy,.ending-copy{font-size:1.1rem;color:#c6b9ce;margin:0 0 34px}
+.start-button{border:1px solid rgba(193,138,255,.75);border-radius:999px;background:linear-gradient(110deg,rgba(95,30,115,.35),rgba(128,20,55,.3));color:#fff;padding:15px 30px;min-width:190px;font:600 .95rem Arial,sans-serif;letter-spacing:.08em;box-shadow:0 0 28px rgba(157,65,190,.17);cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s}
+.start-button:active{transform:scale(.96)}
+.start-button:hover{border-color:#ff7197;box-shadow:0 0 32px rgba(255,65,125,.25)}
+.button-heart{color:#ff668d;margin-left:12px}
+.hint{font: .7rem Arial,sans-serif;color:#746779;letter-spacing:.08em;margin-top:22px}
+.hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.floating-heart{position:absolute;bottom:-40px;color:#f45c91;opacity:0;animation:float-up linear forwards;text-shadow:0 0 12px rgba(255,70,140,.7)}
+.movie{padding:22px 18px 18px;justify-content:space-between}
+.movie-top,.movie-foot{width:min(100%,850px);display:flex;justify-content:space-between;align-items:center;font: .65rem Arial,sans-serif;letter-spacing:.24em;color:#a58db4}
+.movie-top{padding:8px 2px}
+.movie-top span:last-child{color:#e18db8;letter-spacing:.13em}
+.photo-stage{width:100%;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:18px 0}
+.photo-frame{position:relative;width:min(100%,900px);height:min(70svh,690px);display:flex;align-items:center;justify-content:center;opacity:1;transform:scale(1);transition:opacity 1.15s ease,transform 1.4s ease;overflow:hidden}
+.photo-frame.fade-out{opacity:0;transform:scale(1.035)}
+.photo-frame img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 0 22px rgba(140,55,170,.15))}
+.photo-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(0,0,0,.22),transparent 24%,transparent 78%,rgba(0,0,0,.12))}
+.memory-caption{min-height:28px;color:#d7b9e8;font-style:italic;font-size:clamp(.95rem,3vw,1.25rem);margin:0 0 14px}
+.progress-track{width:min(100%,850px);height:2px;background:#2b1b31;overflow:hidden}
+.progress{height:100%;width:0;background:linear-gradient(90deg,#a75de2,#ff5e8d);transition:width .5s}
+.movie-foot{padding-top:15px;justify-content:center;gap:9px;font-size:.58rem;color:#77657f}
+.movie-foot span{color:#ff557e}
+.ending-heart{font-size:54px;color:#ff557e;text-shadow:0 0 35px #a00042;animation:heartbeat 1.8s infinite}
+h2{font-size:clamp(1.8rem,6vw,3.8rem);font-weight:400;line-height:1.25;margin:26px 0}
+.ending-copy{margin-bottom:32px}
+@keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
+@keyframes float-up{0%{transform:translate3d(0,0,0) rotate(0deg);opacity:0}10%{opacity:.75}50%{transform:translate3d(var(--drift),-55svh,0) rotate(20deg)}100%{transform:translate3d(calc(var(--drift)*-.6),-110svh,0) rotate(-18deg);opacity:0}}
+@media(max-width:600px){.screen{padding:24px 17px}.eyebrow{font-size:.56rem;letter-spacing:.22em}.photo-stage{padding:12px 0}.photo-frame{height:69svh}.movie-top{font-size:.57rem}.memory-caption{margin-bottom:10px}.hint{font-size:.65rem}}
