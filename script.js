@@ -25,32 +25,42 @@ const memories=[
  {src:"fotos/foto12.png",text:"Y este recuerdo también es parte de nuestra historia."}
 ];
 const PHOTO_TIME=8000;
-memories.forEach((item)=>{
- const preload=new Image();
- preload.src=item.src;
- preload.onerror=()=>console.error("No se pudo cargar la foto:",item.src);
-});
 let current=0;
 let timer=null;
+let changing=false;
 
+memories.forEach(item=>{
+ const img=new Image();
+ img.src=item.src;
+});
+
+function updateDetails(index){
+ caption.textContent=memories[index].text;
+ counter.textContent=String(index+1).padStart(2,"0")+" / "+String(memories.length).padStart(2,"0");
+ progress.style.width=((index+1)/memories.length*100)+"%";
+}
 function makeMosaic(){
  const old=frame.querySelector(".mosaic-layer");
  if(old) old.remove();
+ const width=frame.clientWidth;
+ const height=frame.clientHeight;
+ if(!width||!height)return;
  const layer=document.createElement("div");
  layer.className="mosaic-layer";
- const cols=22,rows=16;
+ const cols=24,rows=18;
+ const tileW=width/cols,tileH=height/rows;
  for(let y=0;y<rows;y++){
   for(let x=0;x<cols;x++){
    const tile=document.createElement("span");
    tile.className="mosaic-tile";
-   tile.style.left=(x/cols*100)+"%";
-   tile.style.top=(y/rows*100)+"%";
-   tile.style.width=(100/cols+.15)+"%";
-   tile.style.height=(100/rows+.15)+"%";
-   tile.style.backgroundImage='url("'+photo.src+'")';
-   tile.style.backgroundSize=cols*100+"% "+rows*100+"%";
-   tile.style.backgroundPosition=(x/(cols-1)*100)+"% "+(y/(rows-1)*100)+"%";
-   tile.style.animationDelay=(Math.random()*.75)+"s";
+   tile.style.left=(x*tileW)+"px";
+   tile.style.top=(y*tileH)+"px";
+   tile.style.width=(tileW+1)+"px";
+   tile.style.height=(tileH+1)+"px";
+   tile.style.backgroundImage='url("'+photo.currentSrc+'")';
+   tile.style.backgroundSize=width+"px "+height+"px";
+   tile.style.backgroundPosition=(-x*tileW)+"px "+(-y*tileH)+"px";
+   tile.style.animationDelay=(Math.random()*.35)+"s";
    layer.appendChild(tile);
   }
  }
@@ -58,43 +68,48 @@ function makeMosaic(){
  setTimeout(()=>layer.remove(),2100);
 }
 function showMemory(index){
- current=index;
+ if(changing)return;
+ changing=true;
  makeMosaic();
  setTimeout(()=>{
   photo.src=memories[index].src;
-  caption.textContent=memories[index].text;
-  counter.textContent=String(index+1).padStart(2,"0")+" / "+String(memories.length).padStart(2,"0");
-  progress.style.width=((index+1)/memories.length*100)+"%";
- },850);
+  updateDetails(index);
+  changing=false;
+ },180);
 }
 function nextMemory(){
- if(current<memories.length-1) showMemory(current+1);
- else{
+ if(current<memories.length-1){
+  current++;
+  showMemory(current);
+ }else{
   clearInterval(timer);
+  timer=null;
   movie.classList.add("hidden");
   ending.classList.remove("hidden");
  }
 }
 function begin(){
  clearInterval(timer);
+ current=0;
  intro.classList.add("hidden");
  ending.classList.add("hidden");
  movie.classList.remove("hidden");
- current=0;
  photo.src=memories[0].src;
- caption.textContent=memories[0].text;
- counter.textContent="01 / "+String(memories.length).padStart(2,"0");
- progress.style.width=(100/memories.length)+"%";
- music.volume=.65;
- music.load();
- music.play().then(()=>{
-  console.info("Música iniciada");
- }).catch((error)=>{
-  console.error("No se pudo reproducir la música:",error);
-  caption.textContent="No se pudo iniciar la música. Comprueba el volumen y vuelve a tocar Comenzar.";
- });
+ updateDetails(0);
+ music.volume=.7;
+ music.currentTime=0;
+ const playPromise=music.play();
+ if(playPromise&&playPromise.catch){
+  playPromise.catch(error=>{
+   console.error("Error de música:",error);
+   caption.textContent="La música no pudo reproducirse. Toca el botón de nuevo o revisa el volumen.";
+  });
+ }
  timer=setInterval(nextMemory,PHOTO_TIME);
 }
+photo.addEventListener("error",()=>{
+ caption.textContent="No se pudo cargar esta foto. Revisa el archivo en la carpeta fotos.";
+});
 startButton.addEventListener("click",begin);
 replayButton.addEventListener("click",begin);
 
