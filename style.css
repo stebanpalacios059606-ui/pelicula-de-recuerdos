@@ -40,15 +40,16 @@ h2{font-size:clamp(1.8rem,6vw,3.8rem);font-weight:400;line-height:1.25;margin:26
 @media(max-width:600px){.screen{padding:24px 17px}.eyebrow{font-size:.56rem;letter-spacing:.22em}.photo-stage{padding:12px 0}.photo-frame{height:69svh}.movie-top{font-size:.57rem}.memory-caption{margin-bottom:10px}.hint{font-size:.65rem}}
 
 
-/* Desintegración cinematográfica en muchos cuadritos pequeños */
+
+/* Transición de mosaico: cada fragmento reproduce su zona exacta de la foto anterior. */
 .photo-frame{isolation:isolate}
-.mosaic-layer{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
-.mosaic-tile{position:absolute;display:block;background-repeat:no-repeat;opacity:1;animation:pixel-disappear 1.45s cubic-bezier(.2,.65,.25,1) forwards;will-change:transform,opacity,filter}
+.mosaic-layer{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.mosaic-tile{position:absolute;display:block;background-repeat:no-repeat;opacity:1;animation:pixel-disappear 1.65s cubic-bezier(.18,.68,.25,1) forwards;will-change:transform,opacity,filter}
 @keyframes pixel-disappear{
   0%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:brightness(1)}
-  45%{opacity:.9;filter:brightness(1.8)}
-  100%{opacity:0;transform:translate3d(var(--tile-x,0px),-24px,0) scale(.12) rotate(14deg);filter:blur(2px)}
+  35%{opacity:1;filter:brightness(1.7)}
+  100%{opacity:0;transform:translate3d(var(--tile-x,0px),-35px,0) scale(.08) rotate(18deg);filter:blur(2px)}
 }
-.mosaic-tile:nth-child(3n){--tile-x:-12px}
-.mosaic-tile:nth-child(3n+1){--tile-x:13px}
-.mosaic-tile:nth-child(5n){animation-duration:1.8s}
+.mosaic-tile:nth-child(3n){--tile-x:-16px}
+.mosaic-tile:nth-child(3n+1){--tile-x:17px}
+.mosaic-tile:nth-child(5n){animation-duration:1.9s}
