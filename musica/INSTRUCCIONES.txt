@@ -1,0 +1,1 @@
+Sube aquí tu canción en formato MP3 y nómbrala exactamente: cancion.mp3. El navegador comenzará a reproducirla cuando la persona toque el botón Comenzar. Usa audio que tengas permiso para compartir.
